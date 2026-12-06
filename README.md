@@ -9,17 +9,13 @@ Style inspiré d'iOS : verre dépoli, coins arrondis, dégradés doux, mode clai
 - **Pour tester l'envoi du formulaire** : double-clique sur **`servir.bat`**. Il lance un petit serveur local et ouvre `http://localhost:8000/index.html`.
   Le formulaire n'envoie pas depuis un fichier `file://` : il faut passer par cette adresse `http://localhost` ou par le site mis en ligne.
 
-## Configurer le formulaire (à faire une seule fois)
+## Formulaire (déjà configuré)
 
 Le service utilisé est **[Web3Forms](https://web3forms.com/)** : gratuit (250 envois/mois), rapide (~1 seconde), aucun serveur à héberger.
 
-1. Va sur **https://web3forms.com/** et clique sur **« Create your Form – Free »**.
-2. Saisis `laelien.cve@gmail.com`, vérifie ta boîte mail (et les courriers indésirables) et confirme ton adresse.
-3. Copie la **clé d'accès** affichée (un UUID).
-4. Colle-la dans `script.js` à la ligne : `const WEB3FORMS_KEY = 'A_REMPLACER_PAR_TA_CLE';`
-5. Remplace aussi `A_REMPLACER_PAR_TA_CLE` par la même clé dans l'attribut `value` du champ caché `access_key` de `index.html`.
+La clé d'accès est `badc2af6-b016-4234-a193-dfcdd576d263`. Elle est renseignée dans `script.js` (`WEB3FORMS_KEY`) et dans le champ caché `access_key` de `index.html`. Les messages arrivent en quelques secondes à `laelien.cve@gmail.com`, avec l'adresse du visiteur en « Répondre à ».
 
-Tant que la clé n'est pas collée, le formulaire affiche un message clair au lieu d'envoyer. Une fois configuré, l'email arrive en quelques secondes avec l'adresse du visiteur en « Répondre à ».
+Si tu crées une nouvelle clé plus tard, pense à remplacer les deux occurrences.
 
 Si tu ouvres `index.html` directement (aperçu OpenCode ou fichier local), un avertissement s'affiche : utilise `servir.bat` ou le site en ligne pour envoyer.
 

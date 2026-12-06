@@ -77,7 +77,7 @@
   const submitLabel = document.getElementById('submitLabel');
   const originalLabel = submitLabel.textContent;
   // Clé gratuite Web3Forms : https://web3forms.com/ (à recevoir une fois par email).
-  const WEB3FORMS_KEY = 'A_REMPLACER_PAR_TA_CLE';
+  const WEB3FORMS_KEY = 'badc2af6-b016-4234-a193-dfcdd576d263';
   const endpoint = 'https://api.web3forms.com/submit';
   const keyMissing = !WEB3FORMS_KEY || WEB3FORMS_KEY.startsWith('A_REMPLACER');
 
