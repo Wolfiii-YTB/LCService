@@ -5,11 +5,38 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Laélien Cavé — Création de sites web avec l'IA et supervision de projets. Des expériences web modernes, sur mesure et livrées avec soin.">
   <meta name="theme-color" content="#f5f5f7">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="robots" content="index, follow">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:title" content="Laélien Cavé — Sites web par IA & Supervision de projets">
+  <meta property="og:description" content="Création de sites web avec l'IA et supervision de projets. Des sites modernes, rapides et sur mesure.">
+  <meta name="twitter:card" content="summary_large_image">
   <title>Laélien Cavé — Sites web par IA & Supervision de projets</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop stop-color='%23007aff'/%3E%3Cstop offset='1' stop-color='%23bf5af2'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='24' fill='url(%23g)'/%3E%3Ctext x='50' y='68' font-size='58' font-family='Helvetica' font-weight='700' fill='white' text-anchor='middle'%3EL%3C/text%3E%3C/svg%3E">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=4">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Laélien Cavé",
+      "email": "mailto:laelien.cve@gmail.com",
+      "jobTitle": "Créateur de sites web & superviseur de projets",
+      "url": "https://wolfiii-ytb.github.io/LCService/",
+      "knowsAbout": ["Création de sites web", "Intelligence artificielle", "Supervision de projets"],
+      "offers": {
+        "@type": "OfferCatalog",
+        "name": "Services",
+        "itemListElement": [
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Création de site web avec l'IA" } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Supervision de projets" } }
+        ]
+      }
+    }
+  </script>
 </head>
 <body>
+  <a class="skip-link" href="#main">Aller au contenu</a>
   <!-- Background ambience -->
   <div class="ambient" aria-hidden="true">
     <span class="orb orb-1"></span>
@@ -25,15 +52,6 @@
         <span class="brand-name">Laélien Cavé</span>
       </a>
 
-      <div class="nav-links" id="navLinks">
-        <a href="#about">À propos</a>
-        <a href="#services">Services</a>
-        <a href="#tarifs">Tarifs</a>
-        <a href="#process">Méthode</a>
-        <a href="#faq">FAQ</a>
-        <a href="#contact">Contact</a>
-      </div>
-
       <div class="nav-actions">
         <button class="icon-btn theme-toggle" id="themeToggle" aria-label="Basculer le thème" title="Basculer le thème">
           <svg class="icon sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
@@ -45,9 +63,21 @@
         </button>
       </div>
     </nav>
+
+    <!-- Menu mobile : hors de .nav (le flou créerait un contexte de positionnement) -->
+    <div class="nav-links" id="navLinks">
+      <a href="#about">À propos</a>
+      <a href="#services">Services</a>
+      <a href="#tarifs">Tarifs</a>
+      <a href="#process">Méthode</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contact">Contact</a>
+    </div>
   </header>
 
-  <main>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <main id="main">
     <!-- Hero -->
     <section class="hero section">
       <div class="container hero-inner">
@@ -396,6 +426,10 @@
               <span class="method-icon">✉</span>
               <span><small>Email</small><strong>laelien.cve@gmail.com</strong></span>
             </a>
+            <button class="copy-btn" type="button" data-copy="laelien.cve@gmail.com" aria-label="Copier l'adresse email">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>
+              <span>Copier l'email</span>
+            </button>
             <div class="contact-method glass">
               <span class="method-icon">◷</span>
               <span><small>Réponse habituelle</small><strong>Sous 24 heures</strong></span>
