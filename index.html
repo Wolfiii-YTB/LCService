@@ -445,11 +445,11 @@
           <div class="form-row">
             <label>
               <span>Votre nom</span>
-              <input type="text" name="name" placeholder="Jean Dupont" required>
+              <input type="text" name="name" placeholder="Jean Dupont" autocomplete="name" maxlength="80" required>
             </label>
             <label>
               <span>Votre email</span>
-              <input type="email" name="email" placeholder="jean@exemple.fr" required>
+              <input type="email" name="email" placeholder="jean@exemple.fr" autocomplete="email" maxlength="120" required>
             </label>
           </div>
           <label>
@@ -464,7 +464,7 @@
           </label>
           <label>
             <span>Parlez-moi de votre projet</span>
-            <textarea name="message" rows="5" placeholder="Quelques mots sur votre besoin, vos objectifs, votre échéance…" required></textarea>
+            <textarea name="message" rows="5" maxlength="2000" placeholder="Quelques mots sur votre besoin, vos objectifs, votre échéance…" required></textarea>
           </label>
           <button class="btn btn-primary" type="submit" id="submitBtn">
             <span id="submitLabel">Envoyer le message</span>
@@ -499,6 +499,10 @@
     </div>
   </footer>
 
-  <script src="script.js"></script>
+  <button class="to-top" id="toTop" type="button" aria-label="Retour en haut">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+  </button>
+
+  <script src="script.js?v=4"></script>
 </body>
 </html>

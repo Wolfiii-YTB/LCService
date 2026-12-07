@@ -24,6 +24,18 @@ Si tu ouvres `index.html` directement (aperçu OpenCode ou fichier local), un av
 Dépose `index.html`, `styles.css` et `script.js` sur un hébergeur statique (GitHub Pages, Netlify, Vercel, OVH…).
 `server.js` et `servir.bat` servent uniquement aux tests locaux et n'ont pas besoin d'être publiés.
 
+## Fonctionnalités
+
+- Menu mobile plein écran (corrigé : il ne se superpose plus au contenu), fermeture au clic extérieur ou avec Échap.
+- Navigation active selon la section visible, barre de progression de lecture, bouton « retour en haut ».
+- Bouton « Copier l'email », lien d'évitement pour l'accessibilité, animations au scroll respectant `prefers-reduced-motion`.
+- Formulaire : validation, protection anti-spam (honeypot + `botcheck`), délai de 15 s entre deux envois, limitation de la taille des champs, double-clic bloqué.
+- Métadonnées Open Graph, données structurées JSON-LD, thème clair/sombre mémorisé.
+
+## Sécurité
+
+Le serveur local (`server.js`) envoie des en-têtes CSP, `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy` et `Permissions-Policy`. Pour un hébergement statique, reproduis ces en-têtes au niveau du serveur si ton hébergeur le permet. Les fichiers `styles.css?v=4` et `script.js?v=4` évitent les caches obsolètes.
+
 ## Personnaliser
 
 - **Textes et sections** : directement dans `index.html`.

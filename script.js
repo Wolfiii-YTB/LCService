@@ -41,11 +41,44 @@
 
   navLinksAll.forEach((link) => link.addEventListener('click', closeMenu));
 
-  /* ---------- Nav : effet au scroll ---------- */
+  document.addEventListener('click', (event) => {
+    if (navLinks.classList.contains('open') &&
+        !navLinks.contains(event.target) &&
+        !menuBtn.contains(event.target)) closeMenu();
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') closeMenu();
+  });
+
+  /* ---------- Nav, barre de progression et retour en haut ---------- */
   const nav = document.querySelector('.nav');
-  const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 24);
+  const progress = document.getElementById('scrollProgress');
+  const toTop = document.getElementById('toTop');
+
+  const onScroll = () => {
+    const y = window.scrollY;
+    nav.classList.toggle('scrolled', y > 24);
+    toTop.classList.toggle('visible', y > 600);
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    progress.style.width = `${max > 0 ? Math.min(100, (y / max) * 100) : 0}%`;
+  };
   window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll, { passive: true });
+  toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
   onScroll();
+
+  /* ---------- Lien actif dans la navigation ---------- */
+  if ('IntersectionObserver' in window) {
+    const navObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        navLinksAll.forEach((link) => {
+          link.classList.toggle('active', link.getAttribute('href') === `#${entry.target.id}`);
+        });
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    document.querySelectorAll('main section[id]').forEach((section) => navObserver.observe(section));
+  }
 
   /* ---------- Reveal au scroll ---------- */
   const revealItems = document.querySelectorAll('.reveal');
@@ -69,6 +102,32 @@
 
   /* ---------- Année dans le footer ---------- */
   document.getElementById('year').textContent = new Date().getFullYear();
+
+  /* ---------- Copier l'email ---------- */
+  document.querySelectorAll('[data-copy]').forEach((button) => {
+    button.addEventListener('click', async () => {
+      const value = button.dataset.copy;
+      const label = button.querySelector('span');
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(value);
+        } else {
+          const tmp = document.createElement('textarea');
+          tmp.value = value;
+          tmp.style.position = 'fixed';
+          tmp.style.opacity = '0';
+          document.body.appendChild(tmp);
+          tmp.select();
+          document.execCommand('copy');
+          tmp.remove();
+        }
+        label.textContent = 'Copié !';
+      } catch (error) {
+        label.textContent = 'Copiez : ' + value;
+      }
+      window.setTimeout(() => { label.textContent = "Copier l'email"; }, 2200);
+    });
+  });
 
   /* ---------- Formulaire de contact (envoi direct) ---------- */
   const form = document.getElementById('contactForm');
@@ -123,6 +182,14 @@
       return;
     }
 
+    // Petit délai anti-spam côté navigateur.
+    const lastSend = Number(localStorage.getItem('lc-last-send') || 0);
+    if (Date.now() - lastSend < 15000) {
+      status.style.color = 'var(--pink-text)';
+      status.textContent = 'Merci de patienter quelques secondes avant de renvoyer un message.';
+      return;
+    }
+
     const data = new FormData(form);
     const type = (data.get('type') || '').toString();
     const email = (data.get('email') || '').toString().trim();
@@ -162,6 +229,7 @@
 
       status.style.color = 'var(--green-text)';
       status.textContent = '✓ Message envoyé ! Je vous réponds sous 24 h.';
+      localStorage.setItem('lc-last-send', String(Date.now()));
       form.reset();
     } catch (error) {
       status.style.color = 'var(--pink-text)';
