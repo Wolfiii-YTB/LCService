@@ -967,6 +967,51 @@ html:not([data-theme]) .phone { background: linear-gradient(160deg, rgba(255, 25
 .project-link span { transition: transform 0.2s var(--ease); font-size: 17px; }
 .project-link:hover span { transform: translate(3px, -3px); }
 .project-local { color: var(--text-tertiary); font-size: 12px; font-weight: 550; }
+.project-updated {
+  margin-top: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding-top: 4px;
+  font-size: 12px;
+  font-weight: 550;
+  color: var(--text-tertiary);
+}
+
+/* Bandeau défilant sur une seule ligne */
+.project-ticker {
+  overflow: hidden;
+  white-space: nowrap;
+  margin: -8px 0 34px;
+  padding: 13px 0;
+  border-top: 1px solid var(--separator);
+  border-bottom: 1px solid var(--separator);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+}
+.ticker-track {
+  display: inline-flex;
+  width: max-content;
+  animation: ticker-scroll 38s linear infinite;
+  will-change: transform;
+}
+.project-ticker:hover .ticker-track { animation-play-state: paused; }
+.ticker-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 26px;
+  padding-right: 26px;
+}
+.ticker-group span {
+  font-size: 14px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  color: var(--text-secondary);
+}
+.ticker-group i { font-style: normal; color: var(--blue-text); margin-left: 26px; }
+@keyframes ticker-scroll {
+  to { transform: translateX(-50%); }
+}
 
 /* ---------- Tarifs ---------- */
 .pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; align-items: stretch; }
@@ -1117,6 +1162,10 @@ html:not([data-theme]) .phone { background: linear-gradient(160deg, rgba(255, 25
   .projects-grid { grid-template-columns: 1fr; }
   .project-card:last-child { grid-column: auto; }
   .project-visual { height: 150px; }
+  .project-ticker { margin: -4px 0 26px; padding: 11px 0; }
+  .ticker-group { gap: 16px; padding-right: 16px; }
+  .ticker-group span { font-size: 13px; }
+  .ticker-group i { margin-left: 16px; }
   .faq-item summary { padding: 20px; font-size: 15px; }
   .faq-item p { padding: 0 20px 20px; }
   .custom-request { flex-direction: column; align-items: flex-start; padding: 26px; }

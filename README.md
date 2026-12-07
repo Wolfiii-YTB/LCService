@@ -31,13 +31,13 @@ Dépose `index.html`, `styles.css` et `script.js` sur un hébergeur statique (Gi
 - Bouton « Copier l'email », lien d'évitement pour l'accessibilité, animations au scroll respectant `prefers-reduced-motion`.
 - Formulaire : validation, protection anti-spam (honeypot + `botcheck`), délai de 15 s entre deux envois, limitation de la taille des champs, double-clic bloqué.
 - Arrière-plan dynamique : aurores animées, grille dérivante, grain léger et halo qui suit la souris (désactivé si l'utilisateur préfère moins d'animations).
-- Section « Réalisations » : 7 projets avec lien vers leur site en ligne (FranceConnect reste en projet local, sans démo publique).
+- Section « Réalisations » : 7 projets et un bandeau défilant sur une ligne. Liens en ligne pour Montevia, Révolution Project, DevReports et Chrono. FranceConnect, ToxiBot et EasyPhone n'ont pas de lien : les deux derniers affichent leur date de dernière modification (19 février 2026 et 23 juillet 2025).
 - Adaptation à tous les appareils : menu compact dès 900 px, grilles fluides, zones sûres des écrans à encoche, `100svh`, champs à 16 px sur mobile (pas de zoom iOS), mode paysage court, pas d'effets collants au toucher.
 - Métadonnées Open Graph, données structurées JSON-LD, thème clair/sombre mémorisé.
 
 ## Sécurité
 
-Le serveur local (`server.js`) envoie des en-têtes CSP, `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy` et `Permissions-Policy`. Pour un hébergement statique, reproduis ces en-têtes au niveau du serveur si ton hébergeur le permet. Les fichiers `styles.css?v=8` et `script.js?v=7` évitent les caches obsolètes.
+Le serveur local (`server.js`) envoie des en-têtes CSP, `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy` et `Permissions-Policy`. Pour un hébergement statique, reproduis ces en-têtes au niveau du serveur si ton hébergeur le permet. Les fichiers `styles.css?v=9` et `script.js?v=8` évitent les caches obsolètes.
 
 ## Personnaliser
 
