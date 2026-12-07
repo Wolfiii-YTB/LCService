@@ -53,18 +53,29 @@
   const navLinks = document.getElementById('navLinks');
   const navLinksAll = navLinks.querySelectorAll('a');
 
-  function closeMenu() {
+  function closeMenu(restoreFocus = false) {
+    if (!navLinks.classList.contains('open')) return;
     navLinks.classList.remove('open');
     body.classList.remove('menu-open');
     menuBtn.setAttribute('aria-expanded', 'false');
     menuBtn.setAttribute('aria-label', 'Ouvrir le menu');
+    if (restoreFocus) menuBtn.focus();
   }
 
   menuBtn.addEventListener('click', () => {
-    const isOpen = navLinks.classList.toggle('open');
+    const isOpen = !navLinks.classList.contains('open');
+    navLinks.classList.toggle('open', isOpen);
     body.classList.toggle('menu-open', isOpen);
     menuBtn.setAttribute('aria-expanded', String(isOpen));
     menuBtn.setAttribute('aria-label', isOpen ? 'Fermer le menu' : 'Ouvrir le menu');
+    if (isOpen && window.matchMedia('(max-width: 900px)').matches) {
+      window.setTimeout(() => navLinksAll[0].focus(), 280);
+    }
+  });
+
+  // Rotation ou redimensionnement : on referme le menu plein écran.
+  window.addEventListener('resize', () => {
+    if (window.innerWidth > 900) closeMenu();
   });
 
   navLinksAll.forEach((link) => link.addEventListener('click', closeMenu));
@@ -75,7 +86,7 @@
         !menuBtn.contains(event.target)) closeMenu();
   });
   document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape') closeMenu();
+    if (event.key === 'Escape') closeMenu(true);
   });
 
   /* ---------- Nav, barre de progression et retour en haut ---------- */

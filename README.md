@@ -31,15 +31,18 @@ Dépose `index.html`, `styles.css` et `script.js` sur un hébergeur statique (Gi
 - Bouton « Copier l'email », lien d'évitement pour l'accessibilité, animations au scroll respectant `prefers-reduced-motion`.
 - Formulaire : validation, protection anti-spam (honeypot + `botcheck`), délai de 15 s entre deux envois, limitation de la taille des champs, double-clic bloqué.
 - Arrière-plan dynamique : aurores animées, grille dérivante, grain léger et halo qui suit la souris (désactivé si l'utilisateur préfère moins d'animations).
+- Section « Réalisations » : 7 projets avec lien vers leur site en ligne (FranceConnect reste en projet local, sans démo publique).
+- Adaptation à tous les appareils : menu compact dès 900 px, grilles fluides, zones sûres des écrans à encoche, `100svh`, champs à 16 px sur mobile (pas de zoom iOS), mode paysage court, pas d'effets collants au toucher.
 - Métadonnées Open Graph, données structurées JSON-LD, thème clair/sombre mémorisé.
 
 ## Sécurité
 
-Le serveur local (`server.js`) envoie des en-têtes CSP, `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy` et `Permissions-Policy`. Pour un hébergement statique, reproduis ces en-têtes au niveau du serveur si ton hébergeur le permet. Les fichiers `styles.css?v=4` et `script.js?v=4` évitent les caches obsolètes.
+Le serveur local (`server.js`) envoie des en-têtes CSP, `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy` et `Permissions-Policy`. Pour un hébergement statique, reproduis ces en-têtes au niveau du serveur si ton hébergeur le permet. Les fichiers `styles.css?v=8` et `script.js?v=7` évitent les caches obsolètes.
 
 ## Personnaliser
 
 - **Textes et sections** : directement dans `index.html`.
+- **Réalisations** : chaque carte de `#projets` contient son titre, sa description, ses étiquettes et un lien `target="_blank" rel="noopener noreferrer"` vers le site en ligne. Modifie le nom, le texte ou l'adresse directement dans la carte concernée. La carte FranceConnect n'a pas de lien, l'application étant prévue pour un usage local.
 - **Tarifs** : tarifs indicatifs et négociables — **15 €** (Site Express), **49 €** (Site Pro), **gratuite selon le projet** (Supervision, sinon 29 €/mois), avec un bloc « Votre projet, votre prix » pour les demandes sur mesure. Modifie les montants directement dans la section `#tarifs` de `index.html`. Les boutons pré-remplissent le formulaire de contact (type de projet et message). Une FAQ répond aux questions fréquentes, dont la négociation des prix.
 - **Adresse email** : `laelien.cve@gmail.com` apparaît dans le bloc Contact et dans le lien de secours de `index.html`. L'email de réception est défini par la clé Web3Forms.
 - **Couleurs, arrondis, espacements** : variables en haut de `styles.css` (`:root` et `[data-theme="dark"]`).
