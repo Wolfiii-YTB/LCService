@@ -20,6 +20,34 @@
     localStorage.setItem('lc-theme', next);
   });
 
+  /* ---------- Halo qui suit la souris ---------- */
+  const cursorGlow = document.getElementById('cursorGlow');
+  const finePointer = window.matchMedia('(pointer: fine)').matches;
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (cursorGlow && finePointer && !reducedMotion) {
+    let gx = window.innerWidth / 2;
+    let gy = window.innerHeight / 3;
+    let tx = gx;
+    let ty = gy;
+
+    window.addEventListener('pointermove', (event) => {
+      tx = event.clientX;
+      ty = event.clientY;
+      cursorGlow.classList.add('visible');
+    }, { passive: true });
+
+    window.addEventListener('pointerleave', () => cursorGlow.classList.remove('visible'));
+
+    const follow = () => {
+      gx += (tx - gx) * 0.07;
+      gy += (ty - gy) * 0.07;
+      cursorGlow.style.transform = `translate3d(${gx}px, ${gy}px, 0) translate(-50%, -50%)`;
+      requestAnimationFrame(follow);
+    };
+    follow();
+  }
+
   /* ---------- Menu mobile ---------- */
   const menuBtn = document.getElementById('menuBtn');
   const navLinks = document.getElementById('navLinks');

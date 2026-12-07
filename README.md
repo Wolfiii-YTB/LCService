@@ -30,6 +30,7 @@ Dépose `index.html`, `styles.css` et `script.js` sur un hébergeur statique (Gi
 - Navigation active selon la section visible, barre de progression de lecture, bouton « retour en haut ».
 - Bouton « Copier l'email », lien d'évitement pour l'accessibilité, animations au scroll respectant `prefers-reduced-motion`.
 - Formulaire : validation, protection anti-spam (honeypot + `botcheck`), délai de 15 s entre deux envois, limitation de la taille des champs, double-clic bloqué.
+- Arrière-plan dynamique : aurores animées, grille dérivante, grain léger et halo qui suit la souris (désactivé si l'utilisateur préfère moins d'animations).
 - Métadonnées Open Graph, données structurées JSON-LD, thème clair/sombre mémorisé.
 
 ## Sécurité

@@ -120,12 +120,67 @@ section[id] { scroll-margin-top: 90px; }
   pointer-events: none;
 }
 
+/* Grille subtile qui dérive lentement */
+.ambient::before {
+  content: "";
+  position: absolute;
+  inset: -30%;
+  background-image:
+    linear-gradient(rgba(127, 127, 127, 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(127, 127, 127, 0.055) 1px, transparent 1px);
+  background-size: 54px 54px;
+  -webkit-mask-image: radial-gradient(ellipse at 50% 25%, #000 8%, transparent 72%);
+  mask-image: radial-gradient(ellipse at 50% 25%, #000 8%, transparent 72%);
+  animation: grid-drift 40s linear infinite;
+}
+
+/* Grain très léger, façon verre */
+.ambient::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
+  opacity: 0.035;
+  mix-blend-mode: overlay;
+}
+
+@keyframes grid-drift {
+  to { transform: translate3d(54px, 54px, 0); }
+}
+
+/* Aurores en mouvement */
+.aurora {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(90px);
+  opacity: 0.5;
+  animation: aurora-drift 24s ease-in-out infinite alternate;
+  will-change: transform;
+}
+.aurora-a {
+  width: 70vw; height: 42vw;
+  top: -25%; left: 18%;
+  background: conic-gradient(from 210deg, transparent 0deg, rgba(0, 122, 255, 0.32) 90deg, transparent 180deg, rgba(191, 90, 242, 0.28) 270deg, transparent 360deg);
+}
+.aurora-b {
+  width: 60vw; height: 36vw;
+  bottom: -22%; right: 12%;
+  background: conic-gradient(from 30deg, transparent, rgba(255, 159, 10, 0.24), transparent, rgba(255, 45, 85, 0.2), transparent);
+  animation-duration: 30s;
+  animation-delay: -12s;
+}
+@keyframes aurora-drift {
+  from { transform: translate3d(-4%, -3%, 0) rotate(-8deg) scale(1); }
+  to   { transform: translate3d(6%, 5%, 0) rotate(10deg) scale(1.14); }
+}
+
 .orb {
   position: absolute;
   border-radius: 50%;
   filter: blur(90px);
   opacity: 0.5;
   animation: float-orb 18s ease-in-out infinite alternate;
+  will-change: transform;
 }
 
 .orb-1 {
@@ -145,12 +200,39 @@ section[id] { scroll-margin-top: 90px; }
   background: radial-gradient(circle, rgba(255, 159, 10, 0.3), transparent 70%);
   animation-delay: -12s;
 }
+.orb-4 {
+  width: 380px; height: 380px;
+  bottom: -80px; right: 10%;
+  background: radial-gradient(circle, rgba(48, 209, 88, 0.22), transparent 70%);
+  animation-duration: 22s;
+  animation-delay: -4s;
+}
 
 [data-theme="dark"] .orb { opacity: 0.28; }
+[data-theme="dark"] .aurora { opacity: 0.3; }
 
 @keyframes float-orb {
   from { transform: translate3d(0, 0, 0) scale(1); }
   to   { transform: translate3d(40px, 50px, 0) scale(1.15); }
+}
+
+/* Halo qui suit le pointeur */
+.cursor-glow {
+  position: fixed;
+  top: 0; left: 0;
+  width: 520px; height: 520px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(0, 122, 255, 0.14), rgba(191, 90, 242, 0.06) 45%, transparent 70%);
+  filter: blur(20px);
+  pointer-events: none;
+  z-index: -1;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+  will-change: transform;
+}
+.cursor-glow.visible { opacity: 1; }
+[data-theme="dark"] .cursor-glow {
+  background: radial-gradient(circle, rgba(10, 132, 255, 0.2), rgba(191, 90, 242, 0.09) 45%, transparent 70%);
 }
 
 /* ---------- Glass ---------- */
