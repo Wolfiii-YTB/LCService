@@ -201,7 +201,17 @@ section[id] { scroll-margin-top: 90px; }
 }
 .brand-name { font-size: 15px; }
 
-.nav-links { display: flex; align-items: center; gap: 4px; pointer-events: auto; }
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  pointer-events: auto;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 3;
+}
 .nav-links a {
   font-size: 14px;
   font-weight: 500;
